@@ -1,0 +1,228 @@
+<html>
+    <head>
+        <title>shop</title>
+          <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+      </head> 
+     
+     
+       <body>
+  <!-- ...konten lain... -->
+        <!--promo-->
+        <div class="border-b border-gray-200 bg-gray-800 px-4 py-2 text-gray-900">
+  <p class="text-center font-medium text-white">
+    SELAMAT BELANJA DI TOKO KAMI Mr. <span class font-bol>D.I.R</span>
+  
+    
+  </p>
+</div>
+         <!--end promo-->
+
+         <!--navbar-->
+          <nav aria-label="Breadcrumb">
+  <ol class="flex items-center gap-1 text-sm text-gray-700 justify-center">
+    <li>
+      <a href="indeks.html" class="block transition-colors hover:text-gray-900"> Home </a>
+    </li>
+
+    <li class="rtl:rotate-180">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="size-4"
+        viewBox="0 0 20 20"
+        fill="currentColor"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+          clip-rule="evenodd"
+        />
+      </svg>
+    </li>
+
+    <li>
+      <a href="produk.html" class="block transition-colors hover:text-gray-900"> produk  </a>
+    </li>
+      <li class="rtl:rotate-180">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="size-4"
+        viewBox="0 0 20 20"
+        fill="currentColor"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+          clip-rule="evenodd"
+        />
+      </svg>
+    </li>
+
+    <li class="rtl:rotate-180">
+       <a href="pembayaran.html" class="block transition-colors hover:text-gray-900"> transaksi  </a>
+      
+        <li class="rtl:rotate-180">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="size-4"
+        viewBox="0 0 20 20"
+        fill="currentColor"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+          clip-rule="evenodd"
+        />
+      </svg>
+    </li>
+    
+
+    <li>
+      <a href="tentang.html" class="block transition-colors hover:text-gray-900"> tentang </a>
+    </li>
+  </ol>
+</nav>
+         <!-- end navbar-->
+
+         <!--produk-->
+         <div class="container grid grid-cols-3 gap-4 max-auto-w-4x1 max-auto justify-items-center mt-40">
+           <a href="pembayaran.html" class="group block text-center">
+  <img
+    src="data:image/png;base64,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"
+    alt=""
+    class="aspect-square w-60 rounded-sm object-cover"
+  />
+
+  <div class="mt-3">
+    <h3 class="font-medium text-gray-900 group-hover:underline group-hover:underline-offset-4">
+      Jam Dinding
+    </h3>
+
+    <p class="mt-1 text-sm text-gray-700">Rp 75K</p>
+  </div>
+</a>
+            <a href="pembayaran.html" class="group block text-center">
+  <img
+    src="https://lh4.googleusercontent.com/jvVXRAD6JRZ3BegIryqTY6YKisacPuw7fHcmYBQFk_z0VUi302WhjuDp5So_0caiig8dWeVChZ2X-d7ohvpR89Z5y3XJcyOiAuxUbLpf5VydURx3lHmS3TmCRs83xweeuYw0X4kbw5-lB55GBkBeWQ"
+    alt=""
+    class="aspect-square w-60 rounded-sm object-cover"
+  />
+
+  <div class="mt-3">
+    <h3 class="font-medium text-gray-900 group-hover:underline group-hover:underline-offset-4">
+      Rak simple
+    </h3>
+
+    <p class="mt-1 text-sm text-gray-700">Rp 55K</p>
+  </div>
+</a>
+            <a href="pembayaran.html" class="group block text-center">
+  <img
+    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4eWqBgAuuGttfsOgpnKI6qCkuaynGxUQIed5vnrAFUqUJcT9btsUIOsztxVbYjfgrl6U&usqp=CAU"
+    alt=""
+    class="aspect-square w-60 rounded-sm object-cover"
+  />
+
+  <div class="mt-3">
+    <h3 class="font-medium text-gray-900 group-hover:underline group-hover:underline-offset-4">
+      Miror aesthetic
+    </h3>
+
+    <p class="mt-1 text-sm text-gray-700">Rp 105K</p>
+  </div>
+</a>
+             <a href="pembayaran.html" class="group block text-center">
+  <img
+    src="data:image/jpeg;base64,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"
+    alt=""
+    class="aspect-square w-60 rounded-sm object-cover"
+  />
+
+  <div class="mt-3">
+    <h3 class="font-medium text-gray-900 group-hover:underline group-hover:underline-offset-4">
+      Lampu Tidur
+    </h3>
+
+    <p class="mt-1 text-sm text-gray-700">Rp 80K</p>
+  </div>
+</a>
+            <a href="pembayaran.html" class="group block text-center">
+  <img
+    src="https://i.pinimg.com/736x/72/58/ac/7258acf8da976f875732402a13fb9339.jpg"
+    alt=""
+    class="aspect-square w-60 rounded-sm object-cover"
+  />
+
+  <div class="mt-3">
+    <h3 class="font-medium text-gray-900 group-hover:underline group-hover:underline-offset-4">
+      Lukisan
+    </h3>
+
+    <p class="mt-1 text-sm text-gray-700">Rp 55K</p>
+  </div>
+</a>    
+            <a href="pembayaran.html" class="group block text-center">
+  <img
+    src="https://i.pinimg.com/736x/6c/1b/74/6c1b74f83fb8c8e037f5bb9e5346d1fd.jpg"
+    alt=""
+    class="aspect-square w-60 rounded-sm object-cover"
+  />
+
+  <div class="mt-3">
+    <h3 class="font-medium text-gray-900 group-hover:underline group-hover:underline-offset-4">
+      Keranjang Kayu
+    </h3>
+
+    <p class="mt-1 text-sm text-gray-700">Rp 65K</p>
+  </div>
+</a>
+            <a href="pembayaran.html" class="group block text-center">
+  <img
+    src="https://i.pinimg.com/736x/05/52/ce/0552ce1ad270f975e07df70ebc022aa1.jpg"
+    alt=""
+    class="aspect-square w-60 rounded-sm object-cover"
+  />
+
+  <div class="mt-3">
+    <h3 class="font-medium text-gray-900 group-hover:underline group-hover:underline-offset-4">
+      Bunga Kering
+    </h3>
+
+    <p class="mt-1 text-sm text-gray-700">Rp 70k</p>
+  </div>
+</a>
+             <a href="pembayaran.html" class="group block text-center">
+  <img
+    src="https://i.pinimg.com/736x/b1/a2/5d/b1a25d81c16ec0e85f249b7bbcd796d1.jpg"
+    alt=""
+    class="aspect-square w-60 rounded-sm object-cover"
+  />
+
+  <div class="mt-3">
+    <h3 class="font-medium text-gray-900 group-hover:underline group-hover:underline-offset-4">
+      Gantungan Baju
+    </h3>
+
+    <p class="mt-1 text-sm text-gray-700">Rp 100K</p>
+  </div>
+</a>
+             <a href="pembayaran.html" class="group block text-center">
+  <img
+    src="https://i.pinimg.com/736x/e3/db/9e/e3db9eb83d29d8c2187d7c13dc18c89e.jpg"
+    alt=""
+    class="aspect-square w-60 rounded-sm object-cover"
+  />
+
+  <div class="mt-3">
+    <h3 class="font-medium text-gray-900 group-hover:underline group-hover:underline-offset-4">
+      Meja
+    </h3>
+
+    <p class="mt-1 text-sm text-gray-700">Rp 125K</p>
+  </div>
+</a>
+         </div>
+          <!--end produk-->
+
+
+    </body >
+ </html>

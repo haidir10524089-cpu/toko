@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Transaksi</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+
+  <body class="bg-gray-50">
+    <!-- Promo -->
+    <div class="border-b border-gray-200 bg-gray-800 px-4 py-2 text-gray-900">
+      <p class="text-center font-medium text-white">
+        SELAMAT BELANJA DI TOKO KAMI Mr. <span class="font-bold">D.I.R</span>
+      </p>
+    </div>
+
+    <!-- Formulir -->
+
+     <!--navbar-->
+         <nav aria-label="Breadcrumb">
+  <ol class="flex items-center gap-1 text-sm text-gray-700 justify-center">
+    <li>
+      <a href="indeks.html" class="block transition-colors hover:text-gray-900"> Home </a>
+    </li>
+
+    <li class="rtl:rotate-180">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="size-4"
+        viewBox="0 0 20 20"
+        fill="currentColor"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+          clip-rule="evenodd"
+        />
+      </svg>
+    </li>
+
+    <li>
+      <a href="produk.html" class="block transition-colors hover:text-gray-900"> produk  </a>
+    </li>
+      <li class="rtl:rotate-180">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="size-4"
+        viewBox="0 0 20 20"
+        fill="currentColor"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+          clip-rule="evenodd"
+        />
+      </svg>
+    </li>
+
+    <li class="rtl:rotate-180">
+       <a href="#" class="block transition-colors hover:text-gray-900"> transaksi  </a>
+      
+        <li class="rtl:rotate-180">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="size-4"
+        viewBox="0 0 20 20"
+        fill="currentColor"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+          clip-rule="evenodd"
+        />
+      </svg>
+    </li>
+    
+
+    <li>
+      <a href="tentang.html" class="block transition-colors hover:text-gray-900"> tentang </a>
+    </li>
+  </ol>
+</nav>  <!-- end navbar-->
+    <h1 class="text-3xl text-center font-bold mb-4 mt-10">Form Transaksi</h1>
+    <form id="transaksiForm" class="space-y-4 max-w-2xl mx-auto bg-white p-6 rounded shadow">
+      <div>
+        <label class="block mb-1 font-medium">Nama Pembeli</label>
+        <input type="text" name="nama" class="w-full border rounded px-2 py-1" required />
+      </div>
+
+       <div>
+        <label class="block mb-1 font-medium">No Telpon</label>
+        <input type="tel" name="telpon" class="w-full border rounded px-2 py-1" required />
+      </div>
+
+      <div>
+        <label class="block mb-1 font-medium">Alamat</label>
+        <textarea name="alamat" class="w-full border rounded px-2 py-1" required></textarea>
+      </div>
+
+      <hr class="my-4" />
+
+      <div>
+        <label class="block mb-2 font-bold">Jumlah Produk yang Ingin Dibeli:</label>
+        <div id="produkContainer" class="space-y-3">
+          <!-- Isi produk akan dimasukkan melalui JavaScript -->
+        </div>
+      </div>
+
+      <button type="submit" class="bg-gray-800 text-white px-4 py-2 rounded mt-4">Kirim</button>
+    </form>
+
+    <script>
+      // Daftar produk tetap dan harganya
+      const produkTetap = {
+        "Jam dinding": 75000,
+        "Rak simple": 55000,
+        "Miror Aesthetic": 105000,
+        "Lampu Tidur": 80000,
+        "Lukisan": 55000,
+        "Keranjang Kayu": 65000,
+        "Bunga Kering": 70000,
+        "Gantungan Baju": 100000,
+        "Meja": 125000
+      };
+
+      const produkContainer = document.getElementById("produkContainer");
+
+      // Tampilkan daftar produk dalam HTML
+      for (let nama in produkTetap) {
+        const harga = produkTetap[nama];
+
+        const row = document.createElement("div");
+        row.className = "flex items-center justify-between gap-4";
+
+        const label = document.createElement("label");
+        label.className = "flex-1 font-medium";
+        label.innerText = `${nama} (Rp ${harga.toLocaleString()})`;
+
+        const input = document.createElement("input");
+        input.type = "number";
+        input.name = `jumlah_${nama}`;
+        input.min = 0;
+        input.value = 0;
+        input.className = "w-24 border rounded px-2 py-1 text-right";
+
+        row.appendChild(label);
+        row.appendChild(input);
+        produkContainer.appendChild(row);
+      }
+
+      // Event saat form dikirim
+      document.getElementById("transaksiForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const nama = this.nama.value;
+        const telpon = this.telpon.value;
+        const alamat = this.alamat.value;
+
+        let rincian = "";
+        let totalKeseluruhan = 0;
+        let adaPembelian = false;
+
+        for (let namaProduk in produkTetap) {
+          const harga = produkTetap[namaProduk];
+          const input = this.querySelector(`[name="jumlah_${namaProduk}"]`);
+          const jumlah = parseInt(input.value);
+
+          if (jumlah > 0) {
+            const total = harga * jumlah;
+            rincian += `- ${namaProduk} (${jumlah} × Rp ${harga.toLocaleString()}) = Rp ${total.toLocaleString()}\n`;
+            totalKeseluruhan += total;
+            adaPembelian = true;
+          }
+        }
+
+        if (!adaPembelian) {
+          alert("Anda belum memilih produk apa pun.");
+          return;
+        }
+
+        const hasil = `
+=== RINCIAN TRANSAKSI ===
+
+Nama Pembeli : ${nama}
+No Telpon    : ${telpon}
+Alamat       : ${alamat}
+
+Produk Dibeli:
+${rincian}
+Total Seluruh: Rp ${totalKeseluruhan.toLocaleString()}
+        `;
+
+        console.log(hasil);
+        alert(hasil);
+        this.reset();
+      });
+    </script>
+  </body>
+</html>
